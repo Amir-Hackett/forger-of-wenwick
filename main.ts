@@ -5,7 +5,7 @@
 //
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -21,6 +21,13 @@ const gateCaps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+
+/** Stop early, with a plain reason, if the entry is missing the page or its screenshots. */
+function requireEntryParts(): boolean {
+  const missing = ['game/index.html', 'screenshots'].filter((part) => !existsSync(join(entryRoot, part)));
+  if (missing.length > 0) console.error(`main.ts: the entry is missing ${missing.join(' and ')}`);
+  return missing.length === 0;
+}
 
 function copyEntryFolders(): void {
   mkdirSync(outputDir, { recursive: true });
@@ -39,5 +46,9 @@ function writeDossier(): void {
   }
 }
 
-copyEntryFolders();
-writeDossier();
+if (requireEntryParts()) {
+  copyEntryFolders();
+  writeDossier();
+} else {
+  process.exitCode = 1;
+}
