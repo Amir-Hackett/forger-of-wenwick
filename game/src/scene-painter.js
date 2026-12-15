@@ -12,7 +12,19 @@ export function paintScene(ctx, sceneKey, objects) {
   ctx.clip();
   BACKDROPS[sceneKey](ctx);
   for (const o of objects) paintObject(ctx, o);
+  paintVarnish(ctx);
   ctx.restore();
+}
+
+/** An old-varnish glow, warm at the centre and darker at the edges, the same on both panels. */
+function paintVarnish(ctx) {
+  const cx = SCENE.width / 2;
+  const cy = SCENE.height / 2;
+  const g = ctx.createRadialGradient(cx, cy, SCENE.height * 0.35, cx, cy, SCENE.width * 0.62);
+  g.addColorStop(0, 'rgba(255, 226, 160, 0.05)');
+  g.addColorStop(1, 'rgba(60, 32, 12, 0.28)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, SCENE.width, SCENE.height);
 }
 
 export function paintObject(ctx, o) {
