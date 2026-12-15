@@ -1,6 +1,6 @@
 // Replays a scripted hunt from the URL through the real rules, so a test or a screenshot shows
 // exactly what play produces. ?play=f0.f3.t12.m.h.w.c300_200.n
-//   fN find hung fake N · m miss on a clear spot · h loupe · w whisper
+//   fN find hung fake N · m miss on a clear spot (mX_Y at X,Y) · h loupe · w whisper
 //   tS let S seconds of play pass · cX_Y put the seeker at X,Y · n go on from a summary
 import { SCENE } from './board-layout.js';
 import { askLoupe, askWhisper, nextSet, tick } from './run-state.js';
@@ -32,7 +32,8 @@ export function runReplay(state, script) {
       const d = state.set.differences[Number(arg)];
       if (d) pressAt(state, presses++ % 2 ? 'right' : 'left', d.box.x + d.box.w / 2, d.box.y + d.box.h / 2);
     } else if (op === 'm') {
-      const spot = clearSpot(state, misses++);
+      const [mx, my] = arg.split('_').map(Number);
+      const spot = arg && !insideAnyFake(state, mx, my) ? { x: mx, y: my } : clearSpot(state, misses++);
       pressAt(state, 'left', spot.x, spot.y);
     } else if (op === 'h') askLoupe(state);
     else if (op === 'w') askWhisper(state);

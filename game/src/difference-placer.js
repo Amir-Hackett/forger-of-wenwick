@@ -3,7 +3,7 @@
 // more than its share, so a set is a mix to read, not one trick repeated.
 import { DIFFERENCE_KINDS } from './difference-kinds.js';
 import { OBJECT_TYPES } from './object-types.js';
-import { hitBoxOf, isFairSize, keepsClear } from './difference-is-fair-size-check.js';
+import { hitBoxOf, isFairSize, isMostlyHidden, keepsClear } from './difference-is-fair-size-check.js';
 
 function pickKind(rng, weights, candidates) {
   const total = candidates.reduce((sum, k) => sum + (weights[k.tier] ?? 0), 0);
@@ -27,10 +27,12 @@ export function placeDifferences(objects, plan, rng) {
   const placed = [];
   const taken = new Set();
   const once = rng.shuffle(objects.map((_, i) => i));
-  for (const index of [...once, ...once]) {
+  // First pass keeps to well-exposed objects; the second accepts a little more cover.
+  const passes = [...once.map((i) => [i, 0.35]), ...once.map((i) => [i, 0.6])];
+  for (const [index, coverLimit] of passes) {
     if (placed.length >= wanted) break;
     const o = objects[index];
-    if (OBJECT_TYPES[o.type].fixed || taken.has(index)) continue;
+    if (OBJECT_TYPES[o.type].fixed || taken.has(index) || isMostlyHidden(objects, index, coverLimit)) continue;
     const candidates = DIFFERENCE_KINDS.filter((k) => (used[k.key] ?? 0) < perKindCap && k.applies(o, plan.mode));
     for (let attempt = 0; attempt < 4; attempt += 1) {
       const kind = pickKind(rng, plan.weights, candidates);

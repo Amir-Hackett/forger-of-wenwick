@@ -6,6 +6,20 @@ import { RECOLOUR_SET } from './wenwick-palette.js';
 
 const PATTERNS = ['plain', 'stripes', 'dots', 'checks', 'bands'];
 const noun = (o) => OBJECT_TYPES[o.type].noun;
+const area = (o) => OBJECT_TYPES[o.type].w * OBJECT_TYPES[o.type].h * o.s * o.s;
+
+function rgb(hex) {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+/** Colour distance: a recolour must move at least this far to be fair at a glance. */
+export function colourDistance(a, b) {
+  const [r1, g1, b1] = rgb(a);
+  const [r2, g2, b2] = rgb(b);
+  return Math.hypot(r1 - r2, g1 - g2, b1 - b2);
+}
+const FAIR_RECOLOUR = 130;
 const clockText = (c) => `${c.h}:${String(c.m).padStart(2, '0')}`;
 
 export const DIFFERENCE_KINDS = [
@@ -24,8 +38,8 @@ export const DIFFERENCE_KINDS = [
   },
   {
     key: 'recoloured', name: 'Recoloured', tier: 1,
-    applies: (o) => RECOLOUR_SET.includes(o.color) || o.type !== 'star',
-    apply: (o, rng) => ({ ...o, color: rng.pick(RECOLOUR_SET.filter((c) => c !== o.color && c !== o.color2)) }),
+    applies: (o) => o.type !== 'star' && area(o) >= 700,
+    apply: (o, rng) => ({ ...o, color: rng.pick(RECOLOUR_SET.filter((c) => colourDistance(c, o.color) >= FAIR_RECOLOUR && c !== o.color2)) }),
     phrase: (o) => `the ${noun(o)} changed colour`,
   },
   {
@@ -60,7 +74,7 @@ export const DIFFERENCE_KINDS = [
   },
   {
     key: 'pattern', name: 'Pattern changed', tier: 3,
-    applies: (o) => Boolean(OBJECT_TYPES[o.type].pattern),
+    applies: (o) => Boolean(OBJECT_TYPES[o.type].pattern) && area(o) >= 1500,
     apply: (o, rng) => ({ ...o, pattern: rng.pick(PATTERNS.filter((p) => p !== o.pattern)) }),
     phrase: (o, a) => `the ${noun(o)} went from ${o.pattern} to ${a.pattern}`,
   },

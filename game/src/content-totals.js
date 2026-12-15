@@ -22,7 +22,7 @@ export const TOTALS = {
 export function totalsLines() {
   const t = TOTALS;
   return [
-    `${t.scenes} SCENES · ${t.sets} SETS · ${t.fakes} FAKES + ${t.forged} IN RESERVE`,
+    `${t.scenes} SCENES · ${t.sets} SETS · ${t.fakes} FAKES + UP TO ${t.forged} FORGED`,
     `${t.kinds} KINDS OF FAKE · ${t.modes} MODES · ${t.hints} HINTS · ${t.objects} OBJECT TYPES`,
   ];
 }

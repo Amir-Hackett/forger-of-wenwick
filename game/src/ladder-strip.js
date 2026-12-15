@@ -9,7 +9,7 @@ export function drawLadderStrip(ctx, state, x, y) {
   ctx.font = font(13, 900);
   ctx.fillStyle = UI.gilt;
   ctx.textAlign = 'left';
-  ctx.fillText('THE LADDER · SKETCH → STUDY → MASTERWORK', x, y - 8);
+  ctx.fillText('SETS THAT RAISE THE DIFFICULTY · SKETCH → STUDY → MASTERWORK', x, y - 8);
   LADDER.forEach((rung, i) => {
     const tx = x + i * 27.5;
     const current = i === state.setIndex;

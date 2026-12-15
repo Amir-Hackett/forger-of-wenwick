@@ -16,7 +16,7 @@ export function inkFill(ctx, color, pattern = 'plain', shade = true) {
   if (shade || pattern !== 'plain') {
     ctx.save();
     ctx.clip();
-    if (pattern !== 'plain') drawPattern(ctx, pattern);
+    if (pattern !== 'plain') drawPattern(ctx, pattern, isLight(color));
     if (shade) {
       // fillRect never touches the current path, so the outline below still follows the shape.
       ctx.fillStyle = 'rgba(43, 29, 20, 0.16)';
@@ -40,8 +40,15 @@ export function inkLine(ctx, width = 1) {
   ctx.stroke();
 }
 
-function drawPattern(ctx, pattern) {
-  ctx.fillStyle = 'rgba(255, 246, 225, 0.55)';
+/** True for pale fills, which take a dark pattern instead of a light one so it always shows. */
+function isLight(color) {
+  if (!color.startsWith('#')) return false;
+  const n = Number.parseInt(color.slice(1), 16);
+  return 0.3 * ((n >> 16) & 255) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255) > 170;
+}
+
+function drawPattern(ctx, pattern, onLight) {
+  ctx.fillStyle = onLight ? 'rgba(125, 78, 122, 0.6)' : 'rgba(255, 246, 225, 0.55)';
   if (pattern === 'stripes') {
     for (let x = -120; x < 120; x += 12) ctx.fillRect(x, -200, 6, 400);
   } else if (pattern === 'dots') {

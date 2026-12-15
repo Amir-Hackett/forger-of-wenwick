@@ -113,13 +113,15 @@ export const SCENES = [
       sky(rng, o, 'cloud', 2, 30, 90, () => ({ color: S.snow }));
       sky(rng, o, 'gull', 2, 100, 140, () => ({ color: S.slate, color2: S.snow }));
       o.push(spawn(rng, 'bunting', 300, 150, 1.6, { color: S.brick, color2: S.teal }));
+      for (const x of spread(rng, 4, 60, 540, 0.15)) o.push(spawn(rng, 'lantern', x, 196, 0.85, { color: rng.pick([S.brick, S.gold, S.orange]) }));
       for (const x of spread(rng, 7, 0, 600, 0.2)) o.push(spawn(rng, 'pine', x, 200, rng.range(0.85, 1), { color: S.moss }));
       for (const x of spread(rng, 3, 60, 540, 0.25)) o.push(spawn(rng, 'flag', x, 262, 0.8, { color: rng.pick(BRIGHT) }));
       for (const x of spread(rng, 3, 120, 480, 0.2)) o.push(spawn(rng, 'hut', x, rng.range(338, 352), 1, { color: rng.pick([S.brick, S.blue, S.gold]) }));
       for (const x of spread(rng, 2, 160, 440, 0.3)) o.push(spawn(rng, 'fish', x, 398, 0.9, { color: S.slate }));
       for (const x of [26, 574]) o.push(spawn(rng, 'pine', x, 330, 1.25, { color: S.moss }));
-      const front = rng.shuffle(['snowman', 'snowman', 'snowman', 'sled', 'sled', 'sled', 'lamp', 'duck']);
-      spread(rng, 8, 30, 570, 0.2).forEach((x, i) => o.push(frontThing(rng, front[i], x, 498)));
+      for (const x of spread(rng, 2, 150, 450, 0.3)) o.push(spawn(rng, 'duck', x, 436, 0.9, { color: S.snow, color2: S.teal }));
+      const front = rng.shuffle(['snowman', 'snowman', 'snowman', 'sled', 'sled', 'sled', 'lamp', 'duck', 'barrel', 'signpost']);
+      spread(rng, 10, 24, 576, 0.15).forEach((x, i) => o.push(frontThing(rng, front[i], x, 498)));
       return o;
     },
   },
@@ -142,7 +144,7 @@ export const SCENES = [
   },
 ];
 
-const HEIGHTS = { cart: 50, cat: 46, barrel: 38, crate: 34, bush: 32, pot: 56, beehive: 46, mushroom: 36, reeds: 40, snowman: 72, sled: 26, lamp: 96, duck: 28, can: 36, jar: 46, owl: 42 };
+const HEIGHTS = { signpost: 66, cart: 50, cat: 46, barrel: 38, crate: 34, bush: 32, pot: 56, beehive: 46, mushroom: 36, reeds: 40, snowman: 72, sled: 26, lamp: 96, duck: 28, can: 36, jar: 46, owl: 42 };
 
 function colorsFor(rng, type) {
   switch (type) {

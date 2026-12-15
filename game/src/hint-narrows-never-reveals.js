@@ -3,6 +3,7 @@
 // can be used again. It shows where to look, never what changed.
 import { spendTime } from './countdown-timer.js';
 import { createRandom } from './seeded-random.js';
+import { SCENE } from './board-layout.js';
 
 export const LOUPE_COST = 10;
 export const LOUPE_COOLDOWN = 20;
@@ -27,10 +28,11 @@ export function useLoupe(state) {
   const box = state.set.differences[target].box;
   const angle = rng.range(0, Math.PI * 2);
   const off = rng.range(0.35, 0.55) * END_RADIUS;
+  const keepIn = (v, size) => Math.max(END_RADIUS * 0.7, Math.min(size - END_RADIUS * 0.7, v));
   state.loupe = {
     target,
-    x: box.x + box.w / 2 + Math.cos(angle) * off,
-    y: box.y + box.h / 2 + Math.sin(angle) * off,
+    x: keepIn(box.x + box.w / 2 + Math.cos(angle) * off, SCENE.width),
+    y: keepIn(box.y + box.h / 2 + Math.sin(angle) * off, SCENE.height),
     startedAt: state.clock,
     readyAt: state.clock + LOUPE_COOLDOWN,
   };

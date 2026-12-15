@@ -8,7 +8,7 @@ export function drawLoupeLens(ctx, panel, cx, cy, r, age) {
   ctx.beginPath();
   ctx.rect(panel.x, panel.y, panel.w, panel.h);
   ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
-  ctx.fillStyle = 'rgba(12, 18, 36, 0.55)';
+  ctx.fillStyle = 'rgba(12, 18, 36, 0.3)';
   ctx.fill();
   ctx.setLineDash([14, 8]);
   ctx.lineDashOffset = -age * 30;

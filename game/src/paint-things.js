@@ -134,7 +134,7 @@ export function paintSnowman(ctx, o) {
   ellipse(ctx, 0, -10, 14, 13);
   inkFill(ctx, SWATCH.snow, 'plain');
   for (let i = 0; i < o.count; i += 1) {
-    ellipse(ctx, 0, 8 + i * 8, 2.2, 2.2);
+    ellipse(ctx, 0, 7 + i * 8, 3.6, 3.6);
     inkFill(ctx, '#2f3d55', 'plain', false);
   }
   poly(ctx, [-12, -2, 12, -2, 12, 3, -12, 3]);
@@ -194,8 +194,8 @@ export function paintJar(ctx, o) {
   roundRect(ctx, -11, -20, 22, 8, 2);
   inkFill(ctx, o.color2, 'plain', false);
   for (let i = 0; i < o.count; i += 1) {
-    ellipse(ctx, -7 + i * 7, -5, 2.4, 2.4);
-    inkFill(ctx, SWATCH.snow, 'plain', false);
+    ellipse(ctx, -7 + i * 7, -5, 3.4, 3.4);
+    inkFill(ctx, '#2f3d55', 'plain', false);
   }
 }
 

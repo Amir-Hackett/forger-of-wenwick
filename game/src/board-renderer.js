@@ -10,7 +10,7 @@ import { drawFloaters } from './floating-points.js';
 import { loupeNow } from './hint-narrows-never-reveals.js';
 import { drawLoupeLens } from './loupe-lens-drawing.js';
 import { drawLanternMask } from './lantern-mode-mask.js';
-import { drawPressureVignette, frameTension } from './time-pressure-tightens-the-frame.js';
+import { drawPressureVignette, drawTighteningEdge, frameTension } from './time-pressure-tightens-the-frame.js';
 import { drawTopBand } from './top-band-hud.js';
 import { drawBottomBand } from './bottom-band-hud.js';
 import { drawCursor } from './keyboard-cursor.js';
@@ -46,7 +46,8 @@ export function drawHunt(ctx, state, quality) {
     if (panel.side === 'right' && mode === 'lantern') drawLanternMask(ctx, panel, px(state.cursor.x), panel.y + state.cursor.y);
     const lens = loupeNow(state);
     if (lens) drawLoupeLens(ctx, panel, px(lens.x), panel.y + lens.y, lens.r, lens.age);
-    for (const m of state.misses) drawMissMark(ctx, px(m.x), panel.y + m.y, state.clock - m.at);
+    for (const m of state.misses) drawMissMark(ctx, px(m.x), panel.y + m.y, state.clock - m.at, m.forged);
+    drawTighteningEdge(ctx, panel, tension);
     state.foundOrder.forEach((index, n) => {
       const box = state.set.differences[index].box;
       drawFoundMark(ctx, px(box.x + box.w / 2), panel.y + box.y + box.h / 2, box, n + 1, state.clock - state.foundAt.get(index));

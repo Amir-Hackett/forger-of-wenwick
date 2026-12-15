@@ -39,6 +39,25 @@ export function isFairSize(before, after) {
   return true;
 }
 
+/**
+ * True when objects painted over this one (later in the list) would hide much of it: a grid of
+ * sample points over its box, and the share that falls under a later object's box.
+ */
+export function isMostlyHidden(objects, index, limit = 0.4) {
+  const box = objectBox(objects[index]);
+  const later = objects.slice(index + 1).filter((o) => o.type !== 'star').map(objectBox);
+  let covered = 0;
+  const n = 6;
+  for (let i = 0; i < n; i += 1) {
+    for (let j = 0; j < n; j += 1) {
+      const x = box.x + ((i + 0.5) / n) * box.w;
+      const y = box.y + ((j + 0.5) / n) * box.h;
+      if (later.some((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h)) covered += 1;
+    }
+  }
+  return covered / (n * n) > limit;
+}
+
 export function boxesOverlap(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }

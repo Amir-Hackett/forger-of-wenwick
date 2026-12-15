@@ -48,7 +48,7 @@ export function drawTopBand(ctx, state) {
   const p = timePressure(state);
   const urgent = p > 0;
   const pulse = urgent ? 0.5 + 0.5 * Math.sin(state.clock * 10) : 0;
-  text(ctx, 'GALLERY CLOSES', 1260, 20, 11, urgent ? UI.miss : UI.muted, 'right', 900);
+  text(ctx, urgent ? 'TIME PRESSURE · THE FRAME TIGHTENS' : 'GALLERY CLOSES IN', 1260, 20, 11, urgent ? UI.miss : UI.muted, 'right', 900);
   text(ctx, formatClock(state.timeLeft), 1260, 60, urgent ? 42 + pulse * 4 : 40, urgent ? UI.miss : UI.text, 'right', 900);
   const share = state.timeLeft / state.timeTotal;
   ctx.fillStyle = '#120c08';

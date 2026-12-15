@@ -107,7 +107,7 @@ export function drawSetSummary(ctx, state, quality) {
   tile(ctx, X, 246, 'SCORE', String(state.score), UI.found);
   tile(ctx, X + 250, 246, 'BEST STREAK', `x${Math.min(state.bestStreak, 5)}`, UI.rule);
 
-  text(ctx, 'FORGERY LEDGER', X, 346, 13, UI.gilt);
+  text(ctx, 'FORGERY LEDGER · DIFFERENCES HIDDEN BY DESIGN', X, 346, 13, UI.gilt);
   rows.sort((a, b) => Number(a.label) - Number(b.label));
   rows.slice(0, 12).forEach((row, n) => {
     const y = 366 + n * 17;

@@ -11,7 +11,7 @@ export const OBJECT_TYPES = {
   house: t('house', 76, 90, B.paintHouse, { count: [1, 4, 'windows'], pattern: true, variant: 'door' }),
   clockTower: t('clock tower', 62, 150, B.paintClockTower, { clock: true, count: [1, 3, 'windows'], pattern: true }),
   lighthouse: t('lighthouse', 44, 150, B.paintLighthouse, { count: [2, 4, 'stripes'], variant: 'lamp' }),
-  windmill: t('windmill', 80, 130, B.paintWindmill, { count: [3, 5, 'sails'], asym: true }),
+  windmill: t('windmill', 84, 146, B.paintWindmill, { count: [3, 5, 'sails'], asym: true }),
   stall: t('market stall', 100, 90, B.paintStall, { count: [3, 6, 'fruits'], pattern: true }),
   hut: t('ice hut', 56, 50, B.paintHut, { pattern: true, variant: 'window', asym: true }),
   tree: t('apple tree', 62, 80, N.paintTree, { count: [2, 6, 'apples'], variant: 'crown' }),
@@ -51,10 +51,12 @@ export const OBJECT_TYPES = {
   can: t('watering can', 52, 36, T.paintWateringCan, { asym: true, pattern: true }),
 };
 
-/** The box an object covers in scene pixels: its size times its scale, centred on it. */
+/** The box an object covers in scene pixels: its size times its scale, widened for any tilt, centred on it. */
 export function objectBox(o) {
   const type = OBJECT_TYPES[o.type];
-  const w = type.w * o.s;
-  const h = type.h * o.s;
+  const cos = Math.abs(Math.cos(o.rot));
+  const sin = Math.abs(Math.sin(o.rot));
+  const w = (type.w * cos + type.h * sin) * o.s;
+  const h = (type.w * sin + type.h * cos) * o.s;
   return { x: o.x - w / 2, y: o.y - h / 2, w, h };
 }

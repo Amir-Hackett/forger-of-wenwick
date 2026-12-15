@@ -47,7 +47,7 @@ export function drawBottomBand(ctx, state) {
   hintButton(ctx, 20, 670, 'H', 'LOUPE', LOUPE_COST, loupeReady(state), loupeCooldownShare(state));
   hintButton(ctx, 180, 670, 'W', 'WHISPER', WHISPER_COST, whisperReady(state), whisperCooldownShare(state));
 
-  label(ctx, 'FORGERY LEDGER', 350, 664, 11, UI.gilt);
+  label(ctx, 'FORGERY LEDGER · FAIR BUT NOT OBVIOUS', 350, 664, 11, UI.gilt);
   drawLedgerSeals(ctx, state, 362, 682);
   const line = ledgerLine(state);
   label(ctx, line.text, 350, 714, 15, line.color);

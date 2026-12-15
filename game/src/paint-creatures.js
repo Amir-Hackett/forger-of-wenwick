@@ -109,6 +109,18 @@ export function paintOwl(ctx, o) {
   inkFill(ctx, SWATCH.gold, 'plain', false);
   ellipse(ctx, 5, -4, 5, 5);
   inkFill(ctx, SWATCH.gold, 'plain', false);
-  eye(ctx, -5 + (o.variant === 1 ? 2 : 0), -4);
-  eye(ctx, 5 + (o.variant === 1 ? 2 : 0), -4);
+  if (o.variant === 1) {
+    // eyes shut: two ink lids instead of pupils
+    for (const x of [-5, 5]) {
+      ellipse(ctx, x, -4, 5, 5);
+      inkFill(ctx, o.color, 'plain', false);
+      ctx.beginPath();
+      ctx.moveTo(x - 4, -4);
+      ctx.lineTo(x + 4, -4);
+      inkLine(ctx, 1.2);
+    }
+  } else {
+    eye(ctx, -5, -4);
+    eye(ctx, 5, -4);
+  }
 }
