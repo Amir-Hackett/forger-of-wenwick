@@ -27,8 +27,21 @@ function paintVarnish(ctx) {
   ctx.fillRect(0, 0, SCENE.width, SCENE.height);
 }
 
+/** A ground shadow cast away from the light: to the right, or to the left on a Shadow fake. */
+function paintShadow(ctx, o, type) {
+  const w = type.w * o.s;
+  const bottom = o.y + (type.h * o.s) / 2;
+  ctx.save();
+  ctx.fillStyle = 'rgba(30, 18, 10, 0.55)';
+  ctx.beginPath();
+  ctx.ellipse(o.x + o.shadow * w * 0.28, bottom - 2, w * 0.3, Math.max(3.5, 6 * o.s), 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
 export function paintObject(ctx, o) {
   const type = OBJECT_TYPES[o.type];
+  if (o.shadow) paintShadow(ctx, o, type);
   ctx.save();
   ctx.translate(o.x, o.y);
   if (o.rot) ctx.rotate(o.rot);

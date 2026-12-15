@@ -1,4 +1,4 @@
-// The eleven kinds of fake the Forger paints. Each is built from a scene's own object, has a
+// The twelve kinds of fake the Forger paints. Each is built from a scene's own object, has a
 // subtlety tier (1 plain, 2 sharper eyes, 3 hidden by design), a name the game shows, and a
 // sentence for the ledger once it is found.
 import { OBJECT_TYPES } from './object-types.js';
@@ -89,6 +89,12 @@ export const DIFFERENCE_KINDS = [
     applies: (o) => OBJECT_TYPES[o.type].h <= 100,
     apply: (o, rng) => ({ ...o, rot: o.rot + (rng.chance(0.5) ? 0.42 : -0.42) }),
     phrase: (o) => `the ${noun(o)} is leaning`,
+  },
+  {
+    key: 'shadow', name: 'Shadow mismatch', tier: 3,
+    applies: (o) => o.shadow !== 0 && area(o) >= 1100 && !o.rot && o.type !== 'lighthouse',
+    apply: (o) => ({ ...o, shadow: -o.shadow }),
+    phrase: (o) => `the ${noun(o)}'s shadow falls toward the light`,
   },
   {
     key: 'detail', name: 'Detail swapped', tier: 3,

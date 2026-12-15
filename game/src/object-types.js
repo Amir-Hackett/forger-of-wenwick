@@ -51,6 +51,10 @@ export const OBJECT_TYPES = {
   can: t('watering can', 52, 36, T.paintWateringCan, { asym: true, pattern: true }),
 };
 
+/** Objects that stand on the ground and so cast a shadow (the light of Wenwick comes from the left). */
+const GROUND_TYPES = ['tree', 'pine', 'cat', 'sheep', 'lamp', 'barrel', 'crate', 'cart', 'snowman', 'sled', 'beehive', 'signpost', 'pot', 'mushroom', 'can', 'hut', 'windmill', 'lighthouse', 'clockTower'];
+for (const key of GROUND_TYPES) OBJECT_TYPES[key].ground = true;
+
 /** The box an object covers in scene pixels: its size times its scale, widened for any tilt, centred on it. */
 export function objectBox(o) {
   const type = OBJECT_TYPES[o.type];

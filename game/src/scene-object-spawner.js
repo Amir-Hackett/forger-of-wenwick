@@ -21,6 +21,7 @@ export function spawn(rng, type, x, y, s, extra = {}) {
     clock: { h: rng.int(1, 12), m: rng.pick([0, 15, 30, 45]) },
     blade: rng.range(0, Math.PI),
     lit: false,
+    shadow: kind.ground ? 1 : 0,
   };
   return Object.assign(o, extra);
 }
