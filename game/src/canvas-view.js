@@ -1,5 +1,3 @@
-// Fits the fixed 1280x720 board into the window at any size and maps window points back onto
-// the board.
 import { BOARD } from './board-layout.js';
 
 export function createCanvasView(canvas) {
@@ -16,11 +14,9 @@ export function createCanvasView(canvas) {
   window.addEventListener('resize', resize);
   return {
     view,
-    /** A window (CSS pixel) point on the board. */
     toBoard(clientX, clientY) {
       return { x: (clientX * view.ratio - view.x) / view.scale, y: (clientY * view.ratio - view.y) / view.scale };
     },
-    /** The transform to draw the board with, and the picture quality the panels need. */
     begin(ctx) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = '#120c08';

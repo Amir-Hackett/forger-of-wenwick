@@ -1,5 +1,3 @@
-// Wrong clicks: each leaves a red cross where it landed (on both panels), costs seconds,
-// breaks the streak and, by the Forger's Rule, may add a fake.
 import { spendTime } from './countdown-timer.js';
 import { breakStreak } from './combo-streak.js';
 import { forgerAnswersMiss } from './forgers-rule-misses-add-fakes.js';

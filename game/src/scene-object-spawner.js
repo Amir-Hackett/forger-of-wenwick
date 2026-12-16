@@ -1,5 +1,3 @@
-// Makes one scene object with seeded, in-palette defaults for every trait its type has, so a
-// scene description is plain data the painter, the fakes and the hit test all share.
 import { OBJECT_TYPES } from './object-types.js';
 
 const PATTERNS = ['plain', 'stripes', 'dots', 'checks', 'bands'];
@@ -26,7 +24,6 @@ export function spawn(rng, type, x, y, s, extra = {}) {
   return Object.assign(o, extra);
 }
 
-/** Evenly spread n positions across [from, to] with seeded jitter. */
 export function spread(rng, n, from, to, jitter = 0.3) {
   const step = (to - from) / n;
   const out = [];

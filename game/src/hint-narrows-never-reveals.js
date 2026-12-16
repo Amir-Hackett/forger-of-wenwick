@@ -1,6 +1,3 @@
-// The Loupe hint: for a cost in seconds it lays a lens on both panels that narrows from a wide
-// ring to a smaller one around ONE unfound fake, never centred on it, then cools down before it
-// can be used again. It shows where to look, never what changed.
 import { spendTime } from './countdown-timer.js';
 import { createRandom } from './seeded-random.js';
 import { SCENE } from './board-layout.js';
@@ -41,7 +38,6 @@ export function useLoupe(state) {
   return true;
 }
 
-/** The lens now: null when none is showing, else its centre and radius. */
 export function loupeNow(state) {
   const l = state.loupe;
   if (l.target === null || state.clock - l.startedAt > LOUPE_SHOW || state.found.has(l.target)) return null;

@@ -1,5 +1,3 @@
-// The rules of a run: start a set, judge each click as a find or a miss, run the clock, use the
-// hints, and decide when a set is won, lost or summed up. No drawing here.
 import { LADDER } from './sets-raise-the-difficulty.js';
 import { buildSet } from './set-builder.js';
 import { differenceAt, insideAnyFake } from './hit-test.js';
@@ -59,7 +57,6 @@ export function hungCount(state) {
   return state.set.hung;
 }
 
-/** A click on a panel at painting coordinates. Returns 'find', 'miss' or 'none'. */
 export function clickScene(state, x, y) {
   if (state.phase !== 'play') return 'none';
   const index = differenceAt(state, x, y);
@@ -117,7 +114,6 @@ export function togglePause(state) {
   else if (state.phase === 'paused') state.phase = 'play';
 }
 
-/** Advance the run by dt seconds of play. */
 export function tick(state, dt) {
   if (state.phase === 'paused' || state.phase === 'summary') return;
   state.clock += dt;

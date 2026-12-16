@@ -1,5 +1,3 @@
-// Points and penalties that float up from where they were earned ("+300 x3 STREAK", "-5s
-// +1 FAKE FORGED") and fade over a second and a half.
 import { INK, UI, font } from './wenwick-palette.js';
 
 const LIFE = 1.6;

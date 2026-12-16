@@ -1,5 +1,3 @@
-// Paints the hunt: the two framed paintings, every mark over them (finds, misses, the loupe,
-// the lantern, the seeker), then the bands and the time-pressure glow. Drawing only.
 import { PANELS, SCENE } from './board-layout.js';
 import { UI, font } from './wenwick-palette.js';
 import { panelCanvases } from './panel-canvas-cache.js';

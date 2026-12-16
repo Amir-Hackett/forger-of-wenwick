@@ -1,15 +1,11 @@
-// The house drawing style: every shape is a flat fill, a soft shade on its lower right, an
-// optional pattern, and one brown ink outline of the same weight at any object size.
 import { INK } from './wenwick-palette.js';
 
 let inkWidth = 2.2;
 
-/** Set the outline weight for the next shapes (the painter divides by the object's scale). */
 export function setInkWidth(width) {
   inkWidth = width;
 }
 
-/** Fill the current path with a colour, shade it, lay a pattern over it, then ink its outline. */
 export function inkFill(ctx, color, pattern = 'plain', shade = true) {
   ctx.fillStyle = color;
   ctx.fill();
@@ -18,7 +14,6 @@ export function inkFill(ctx, color, pattern = 'plain', shade = true) {
     ctx.clip();
     if (pattern !== 'plain') drawPattern(ctx, pattern, isLight(color));
     if (shade) {
-      // fillRect never touches the current path, so the outline below still follows the shape.
       ctx.fillStyle = 'rgba(43, 29, 20, 0.16)';
       ctx.translate(3, 3);
       ctx.rotate(Math.PI / 4);
@@ -32,7 +27,6 @@ export function inkFill(ctx, color, pattern = 'plain', shade = true) {
   ctx.stroke();
 }
 
-/** Ink a line only. */
 export function inkLine(ctx, width = 1) {
   ctx.strokeStyle = INK;
   ctx.lineWidth = inkWidth * width;
@@ -40,7 +34,6 @@ export function inkLine(ctx, width = 1) {
   ctx.stroke();
 }
 
-/** True for pale fills, which take a dark pattern instead of a light one so it always shows. */
 function isLight(color) {
   if (!color.startsWith('#')) return false;
   const n = Number.parseInt(color.slice(1), 16);
@@ -64,6 +57,13 @@ function drawPattern(ctx, pattern, onLight) {
   }
 }
 
+export function inkDot(ctx, x, y, r = 1.8) {
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 export function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
@@ -81,7 +81,6 @@ export function poly(ctx, points) {
   ctx.closePath();
 }
 
-/** A lighter or darker version of a hex colour (amount -1..1). */
 export function tint(hex, amount) {
   const n = Number.parseInt(hex.slice(1), 16);
   const mix = (c) => Math.round(amount >= 0 ? c + (255 - c) * amount : c * (1 + amount));

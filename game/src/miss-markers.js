@@ -1,5 +1,3 @@
-// The red cross a wrong click leaves on both panels: it slams in large, then stays small and
-// dimmed for the rest of the set, so every miss is on the record.
 import { INK, UI } from './wenwick-palette.js';
 
 export function drawMissMark(ctx, x, y, age, forged = false) {
@@ -29,7 +27,6 @@ export function drawMissMark(ctx, x, y, age, forged = false) {
   ctx.restore();
 }
 
-/** The lasting tag under a miss that made the Forger paint a new fake: the rule at work. */
 function drawForgedTag(ctx, x, y) {
   ctx.save();
   ctx.font = '900 13px "Avenir Next", "Segoe UI", Arial, sans-serif';

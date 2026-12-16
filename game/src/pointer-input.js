@@ -1,5 +1,3 @@
-// Mouse play: moving over either panel moves the seeker (and the lantern), clicking checks the
-// spot under it on whichever panel was clicked.
 import { panelAt } from './board-layout.js';
 import { boardToScene } from './hit-test.js';
 import { pressAt } from './press-at-panel.js';

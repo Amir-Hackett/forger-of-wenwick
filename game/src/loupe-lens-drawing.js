@@ -1,5 +1,3 @@
-// Draws the Loupe hint's lens on a panel: the painting dims outside the lens, the lens rim is a
-// bright dashed ring, and a tag shows what it cost.
 import { UI, font } from './wenwick-palette.js';
 import { LOUPE_COST } from './hint-narrows-never-reveals.js';
 

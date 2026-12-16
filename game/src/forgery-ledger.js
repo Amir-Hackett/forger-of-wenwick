@@ -1,6 +1,3 @@
-// The Forgery Ledger: one wax seal per hung fake. A found fake's seal turns gold with its
-// number and its line names what the Forger changed ("the boat faces the other way"); an
-// unfound fake stays sealed in red wax, unless a Whisper has named its kind.
 import { INK, UI, font } from './wenwick-palette.js';
 import { KIND_BY_KEY } from './difference-kinds.js';
 

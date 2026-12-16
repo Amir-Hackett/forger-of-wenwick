@@ -1,5 +1,3 @@
-// The Whisper hint: for a few seconds' cost the ledger unseals the KIND of one unfound fake
-// ("something was Tilted"), never its place, then cools down.
 import { spendTime } from './countdown-timer.js';
 import { unfoundIndexes } from './hint-narrows-never-reveals.js';
 

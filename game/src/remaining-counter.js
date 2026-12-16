@@ -1,5 +1,3 @@
-// The counter that cannot be misread: "4 of 9 found · 5 LEFT", large, in the top band, with
-// the found number in gold and what is left in orange.
 import { INK, UI, font } from './wenwick-palette.js';
 
 export function counterParts(state) {

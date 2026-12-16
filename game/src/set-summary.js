@@ -1,5 +1,3 @@
-// The appraisal after a set: the painting with every fake revealed, ringed and labelled with
-// its kind; big stat tiles, stars, the ledger in words, and the ladder of sets ahead.
 import { SCENE } from './board-layout.js';
 import { INK, UI, font } from './wenwick-palette.js';
 import { panelCanvases } from './panel-canvas-cache.js';
@@ -64,6 +62,10 @@ export function drawSetSummary(ctx, state, quality) {
   const numberOf = new Map(state.foundOrder.map((index, n) => [index, n + 1]));
   let missed = 0;
   const rows = [];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(VIEW.x, VIEW.y, w, h);
+  ctx.clip();
   for (let i = 0; i < state.set.hung; i += 1) {
     const d = state.set.differences[i];
     const found = state.found.has(i);
@@ -93,6 +95,7 @@ export function drawSetSummary(ctx, state, quality) {
     ctx.fill();
     text(ctx, kind, cx, ty + 13, 12, found ? UI.found : UI.miss, 'center');
   }
+  ctx.restore();
 
   const X = 760;
   const runDone = isRunComplete(state);

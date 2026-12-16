@@ -1,5 +1,3 @@
-// Streaks: finds made within the streak window of each other build a multiplier (up to x5)
-// that pays every find; a miss or a slow gap breaks it.
 
 export const STREAK_WINDOW = 10;
 export const MAX_MULTIPLIER = 5;
@@ -20,7 +18,6 @@ export function breakStreak(state) {
   state.streak = 0;
 }
 
-/** 1 just after a find, falling to 0 as the streak window runs out. */
 export function streakHeat(state) {
   if (state.streak < 2 || state.lastFindAt === null) return 0;
   return Math.max(0, 1 - (state.clock - state.lastFindAt) / STREAK_WINDOW);

@@ -1,5 +1,3 @@
-// The slim bottom band: the two hint buttons with their costs and cooldowns, the Forgery
-// Ledger, and the game's content totals.
 import { UI, font } from './wenwick-palette.js';
 import { LOUPE_COST, loupeCooldownShare, loupeReady } from './hint-narrows-never-reveals.js';
 import { WHISPER_COST, whisperCooldownShare, whisperReady } from './whisper-hint-names-a-kind.js';

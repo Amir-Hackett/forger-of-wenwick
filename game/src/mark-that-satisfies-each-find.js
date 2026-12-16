@@ -1,6 +1,3 @@
-// The mark on each find, drawn on both panels: a thick gold ring that draws itself on in a
-// quarter second with a pop, a burst of sparks and a ring wave, then settles with its number
-// badge so a found fake reads at thumbnail size.
 import { INK, UI, font } from './wenwick-palette.js';
 
 const DRAW_ON = 0.28;

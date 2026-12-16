@@ -1,5 +1,3 @@
-// Fairness rules every fake must pass before it is hung: big enough to see and click without
-// zooming, wholly inside the painting, and never touching another fake's area.
 import { SCENE } from './board-layout.js';
 import { objectBox } from './object-types.js';
 
@@ -8,7 +6,6 @@ export const MIN_AREA = 650;
 const CLICK_PAD = 9;
 const MIN_CLICK_SIDE = 38;
 
-/** The clickable area of a difference: both versions of the object, padded to a fair target. */
 export function hitBoxOf(before, after) {
   const a = objectBox(before);
   const b = after ? objectBox(after) : a;
@@ -29,7 +26,6 @@ export function hitBoxOf(before, after) {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
-/** True when the object is large enough on screen and both versions stay inside the scene. */
 export function isFairSize(before, after) {
   for (const o of after ? [before, after] : [before]) {
     const box = objectBox(o);
@@ -39,13 +35,9 @@ export function isFairSize(before, after) {
   return true;
 }
 
-/**
- * True when objects painted over this one (later in the list) would hide much of it: a grid of
- * sample points over its box, and the share that falls under a later object's box.
- */
-export function isMostlyHidden(objects, index, limit = 0.4) {
+export function isMostlyHidden(objects, index, limit = 0.4, covers = []) {
   const box = objectBox(objects[index]);
-  const later = objects.slice(index + 1).filter((o) => o.type !== 'star').map(objectBox);
+  const later = objects.slice(index + 1).filter((o) => o.type !== 'star').map(objectBox).concat(covers);
   let covered = 0;
   const n = 6;
   for (let i = 0; i < n; i += 1) {
@@ -62,7 +54,6 @@ export function boxesOverlap(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-/** True when a new hit box keeps clear of every fake already placed. */
 export function keepsClear(box, placed) {
   return placed.every((d) => !boxesOverlap(box, d.box));
 }

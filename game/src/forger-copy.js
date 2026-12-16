@@ -1,6 +1,3 @@
-// Builds the two panels' object lists from one scene: the original keeps every object (except
-// those the Forger added only to the copy), the copy carries each hung fake. Fakes still in the
-// Forger's reserve change nothing until his rule calls them in.
 import { KIND_BY_KEY } from './difference-kinds.js';
 
 export function buildPanels(objects, differences, hungCount) {

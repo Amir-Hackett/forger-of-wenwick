@@ -1,5 +1,3 @@
-// The game's real content totals, counted from the ladder, the catalogue and the kinds
-// themselves (never typed in), for the strip on screen.
 import { LADDER } from './sets-raise-the-difficulty.js';
 import { SCENES } from './scene-catalog.js';
 import { DIFFERENCE_KINDS } from './difference-kinds.js';

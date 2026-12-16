@@ -1,5 +1,3 @@
-// Stars for a finished set: one for finishing, one for keeping a third of the clock, one for a
-// clean hunt (at most one miss and no hints).
 
 export function starsFor(state) {
   if (state.result !== 'won') return 0;

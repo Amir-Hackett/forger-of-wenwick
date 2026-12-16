@@ -1,7 +1,3 @@
-// Replays a scripted hunt from the URL through the real rules, so a test or a screenshot shows
-// exactly what play produces. ?play=f0.f3.t12.m.h.w.c300_200.n
-//   fN find hung fake N · m miss on a clear spot (mX_Y at X,Y) · h loupe · w whisper
-//   tS let S seconds of play pass · cX_Y put the seeker at X,Y · n go on from a summary
 import { SCENE } from './board-layout.js';
 import { askLoupe, askWhisper, nextSet, tick } from './run-state.js';
 import { insideAnyFake } from './hit-test.js';

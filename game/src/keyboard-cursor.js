@@ -1,6 +1,3 @@
-// Keyboard play: the arrow keys move a seeker across the painting (Shift for big steps), Tab
-// moves it to the other panel, Space or Enter checks the spot under it. It is drawn on both
-// panels so the eye can compare the same place.
 import { SCENE } from './board-layout.js';
 import { INK, UI } from './wenwick-palette.js';
 

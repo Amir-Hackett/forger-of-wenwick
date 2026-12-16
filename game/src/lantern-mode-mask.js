@@ -1,5 +1,3 @@
-// Lantern mode: the Forger's copy hangs in a dark room and only a warm lantern pool, which
-// follows the cursor across both panels, lights it. The original stays fully lit.
 
 export const LANTERN_RADIUS = 105;
 

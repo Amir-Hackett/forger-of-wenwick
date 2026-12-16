@@ -1,5 +1,3 @@
-// The gilt frames both paintings hang in, with a name plate on each: the Original on the left,
-// the Forger's Copy on the right (marked when it hangs mirrored or in the dark).
 import { UI, font } from './wenwick-palette.js';
 
 const PLATES = {

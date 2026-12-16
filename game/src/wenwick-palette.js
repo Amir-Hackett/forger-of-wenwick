@@ -1,5 +1,3 @@
-// The one palette of Wenwick: every scene, both panels and the whole interface draw from these
-// swatches, outlined in the same brown ink, so a thumbnail reads as one painted world.
 
 export const INK = '#2b1d14';
 
@@ -20,7 +18,8 @@ export const SWATCH = {
   sky: '#9cc5d8',
 };
 
-/** Swatches a fake may recolour an object into: each far enough from the others to be fair. */
+export const SKIN = ['#f0c9a0', '#d9a27a', '#b07a52', '#8a5a3b'];
+
 export const RECOLOUR_SET = ['#c8553d', '#e9b44c', '#2a7f7a', '#3d6b9e', '#6a994e', '#7d4e7a', '#f3e3c3', '#e07a3f', '#50586b'];
 
 export const UI = {

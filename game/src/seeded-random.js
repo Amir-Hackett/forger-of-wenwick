@@ -1,5 +1,3 @@
-// Seeded randomness: one seed always paints the same scene and hides the same fakes,
-// so every set replays exactly and a screenshot is a repeatable render.
 
 export function createRandom(seed) {
   let state = (seed >>> 0) || 1;
@@ -37,7 +35,6 @@ export function createRandom(seed) {
   };
 }
 
-/** Mixes a set number and a run seed into one scene seed. */
 export function mixSeed(runSeed, setNumber) {
   let h = Math.imul((runSeed >>> 0) ^ 0x5bd1e995, 0x01000193);
   h ^= Math.imul(setNumber + 17, 0x27d4eb2d);

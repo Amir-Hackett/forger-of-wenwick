@@ -1,5 +1,3 @@
-// Boot and the one loop: read the URL (seed, starting set, a replay script, a still frame),
-// start the run, then each frame advance the rules and paint the hunt or the appraisal.
 import { createRun, startSet, tick } from './run-state.js';
 import { createCanvasView } from './canvas-view.js';
 import { drawHunt } from './board-renderer.js';

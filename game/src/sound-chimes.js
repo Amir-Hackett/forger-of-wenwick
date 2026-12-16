@@ -1,5 +1,3 @@
-// Sounds made in code with Web Audio: a rising chime per find (higher with the streak), a low
-// thud for a miss, a soft ping for a hint and short phrases for a won or lost set.
 
 let audio = null;
 let muted = false;
@@ -8,7 +6,6 @@ export function setMuted(value) {
   muted = value;
 }
 
-/** Browsers start audio only after a gesture: call this from the first key or click. */
 export function wakeAudio() {
   if (audio || typeof AudioContext === 'undefined') return;
   try {

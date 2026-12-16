@@ -1,5 +1,3 @@
-// The slim top band: the set's place in the ladder and the painting's name on the left, the
-// counter and the Forger's Rule in the middle, score, streak and the gallery clock on the right.
 import { UI, font } from './wenwick-palette.js';
 import { LADDER } from './sets-raise-the-difficulty.js';
 import { drawRemainingCounter } from './remaining-counter.js';
